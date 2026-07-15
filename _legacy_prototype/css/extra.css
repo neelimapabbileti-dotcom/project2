@@ -1,0 +1,283 @@
+/* ============================================================
+   ExamPlanner AI — Additional page styles
+   ============================================================ */
+
+/* ─── Page transition overlay ───────────────────────────── */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--gradient);
+  z-index: 9990;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.page-transition-overlay.active {
+  opacity: 0.15;
+  pointer-events: all;
+}
+
+/* ─── Loading spinner ───────────────────────────────────── */
+.spinner {
+  width: 20px; height: 20px;
+  border: 2.5px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.spinner-dark {
+  border-color: rgba(79,70,229,0.2);
+  border-top-color: var(--primary);
+}
+
+/* ─── Section page header ───────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.page-header-left {}
+.page-title    { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+.page-subtitle { font-size: 0.875rem; color: var(--text-secondary); }
+.page-header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ─── Color dots for subjects ────────────────────────────── */
+.color-picker-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.color-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: var(--transition-fast);
+}
+.color-dot.selected { border-color: var(--text-primary); transform: scale(1.15); }
+.color-dot:hover    { transform: scale(1.1); }
+
+/* ─── Subject top gradient ───────────────────────────────── */
+.subject-card-top { color: white; }
+.subject-card-top .subject-emoji { font-size: 2.2rem; margin-bottom: 6px; display: block; }
+.subject-card-top .subject-name  { font-size: 1rem; font-weight: 700; color: white; }
+.subject-card-top .subject-type  { font-size: 0.72rem; color: rgba(255,255,255,0.75); }
+
+/* ─── AI Planner badge ───────────────────────────────────── */
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(124,58,237,0.1));
+  border: 1px solid rgba(79,70,229,0.2);
+  border-radius: var(--radius-full);
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+.ai-badge::before { content: '✨'; }
+
+/* ─── Priority indicators ────────────────────────────────── */
+.priority-high   { color: var(--danger);  font-weight: 700; }
+.priority-medium { color: var(--warning); font-weight: 700; }
+.priority-low    { color: var(--success); font-weight: 700; }
+
+/* ─── Notification dot ───────────────────────────────────── */
+.notif-dot {
+  position: relative;
+}
+.notif-dot::after {
+  content: '';
+  position: absolute;
+  top: -3px; right: -3px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+  border: 2px solid white;
+}
+
+/* ─── Animated gradient text shimmer ────────────────────── */
+.shimmer-text {
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ─── "Simulated AI" disclaimer ─────────────────────────── */
+.ai-disclaimer {
+  background: linear-gradient(135deg, rgba(6,182,212,0.06), rgba(79,70,229,0.06));
+  border: 1px dashed rgba(79,70,229,0.3);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* ─── Exam countdown pill ────────────────────────────────── */
+.countdown {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+.countdown-urgent { background: rgba(239,68,68,0.12); color: var(--danger); }
+.countdown-soon   { background: rgba(245,158,11,0.12); color: var(--warning); }
+.countdown-ok     { background: rgba(16,185,129,0.12); color: var(--success); }
+
+/* ─── Floating action button (mobile) ───────────────────── */
+.fab {
+  position: fixed;
+  bottom: calc(var(--bottomnav-height) + 16px);
+  right: 20px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(79,70,229,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  z-index: 150;
+  transition: var(--transition-bounce);
+}
+.fab:hover { transform: scale(1.08); }
+.fab:active { transform: scale(0.95); }
+
+@media (max-width: 768px) {
+  .fab { display: flex; }
+}
+
+/* ─── Horizontal scroll snap ─────────────────────────────── */
+.h-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.h-scroll > * { scroll-snap-align: start; flex-shrink: 0; }
+
+/* ─── Chip inputs (like chapter tags) ────────────────────── */
+.chips-input-wrap { display: flex; flex-direction: column; gap: 8px; }
+.chips-container  { display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--gradient-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--primary);
+}
+.chip-remove {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: rgba(239,68,68,0.15);
+  color: var(--danger);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: var(--transition-fast);
+}
+.chip-remove:hover { background: rgba(239,68,68,0.3); }
+
+/* ─── Range slider ───────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--primary) var(--val, 50%), rgba(79,70,229,0.15) var(--val, 50%));
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: white;
+  border: 2.5px solid var(--primary);
+  box-shadow: 0 2px 8px rgba(79,70,229,0.3);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(79,70,229,0.4);
+}
+
+/* ─── Info tooltip ───────────────────────────────────────── */
+.info-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+.info-tooltip:hover .tooltip-text { opacity: 1; pointer-events: all; }
+.tooltip-text {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-primary);
+  color: white;
+  font-size: 0.75rem;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 100;
+}
+.tooltip-text::after {
+  content: '';
+  position: absolute;
+  top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--text-primary);
+}
+
+/* ─── Highlight search ───────────────────────────────────── */
+.highlight { background: rgba(79,70,229,0.15); border-radius: 2px; padding: 0 2px; }
+
+/* ─── Study session type chips ───────────────────────────── */
+.session-type-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.session-chip {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border-strong);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+  user-select: none;
+}
+.session-chip.active {
+  background: var(--gradient);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 3px 10px rgba(79,70,229,0.3);
+}
+.session-chip:hover:not(.active) { background: var(--gradient-soft); color: var(--primary); border-color: var(--primary); }
